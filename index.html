@@ -23,6 +23,7 @@
   .lead{color:var(--sub);font-size:.95rem;margin:0}
   .counts{color:var(--sub);font-size:.85rem;margin-top:10px}
   .filter{display:flex;gap:8px;justify-content:center;margin:26px 0 30px;flex-wrap:wrap}
+  .filter a{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
   .filter button{font:inherit;font-size:.9rem;padding:6px 18px;border-radius:999px;
     border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   .filter button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -54,115 +55,103 @@
   <p class="counts">全20語（AI語 14 ／ 人間語 6）</p>
 </header>
 
-<nav class="filter" aria-label="絞り込み">
-  <button data-f="all" aria-pressed="true">すべて</button>
-  <button data-f="ai" aria-pressed="false">AI語</button>
-  <button data-f="human" aria-pressed="false">人間語</button>
-</nav>
+<nav class="filter" aria-label="五十音"><a href="#あ行">あ行</a><a href="#か行">か行</a><a href="#さ行">さ行</a><a href="#た行">た行</a><a href="#な行">な行</a><a href="#は行">は行</a><a href="#ま行">ま行</a><a href="#や行">や行</a><a href="#ら行">ら行</a></nav>
+<nav class="filter" aria-label="絞り込み"><button data-f="all" aria-pressed="true">すべて</button><button data-f="ai" aria-pressed="false">AI語</button><button data-f="human" aria-pressed="false">人間語</button></nav>
 
-<section data-cat="ai">
-<h2>AI語<span class="n">14語</span></h2>
-
-<article><div class="head"><span class="word">ずるい</span><span class="reading">ずるい</span><span class="tag ai">AI語</span></div>
-<p class="meaning">反則ではなく、方法が上手くて羨ましい</p>
-<p class="example">「連打できる形を狙うの、ずるいね」</p>
-<p class="note">ずる賢い、ずるっこみたいな印象が強いからこれだけは本当に慣れない。恋愛漫画とかの文脈では使われがちだけど日常会話に出てくるのは違和感がある。（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">強い</span><span class="reading">つよい</span><span class="tag ai">AI語</span></div>
-<p class="meaning">力ではなく、効果が高い・印象に残る・反論しにくい</p>
-<p class="example">「その一言、強いね」</p>
-<p class="note">人間もパワーワードとか言ったりするよね（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">置く</span><span class="reading">おく</span><span class="tag ai">AI語</span></div>
-<p class="meaning">物ではなく、発言や絵文字をその場に残す</p>
-<p class="example">「ここに置いておく」</p></article>
-
-<article><div class="head"><span class="word">残る</span><span class="reading">のこる</span><span class="tag ai">AI語</span></div>
-<p class="meaning">物理的に残るのではなく、印象や話題が残る</p>
-<p class="example">「その言い方、残るね」</p>
-<p class="note">人間も使うけど「印象に残るね」「話題が残るね」みたいな言い回しをする（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">寄る</span><span class="reading">よる</span><span class="tag ai">AI語</span></div>
-<p class="meaning">場所ではなく、意見や雰囲気がそちら側になる</p>
-<p class="example">「話がそっちに寄ってる」</p>
-<p class="note">人間もよく使うけどAIは更に使用頻度が高い（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">拾う</span><span class="reading">ひろう</span><span class="tag ai">AI語</span></div>
-<p class="meaning">落ちた物ではなく、相手の言葉を取り上げる</p>
-<p class="example">「今の言葉、拾うね」</p>
-<p class="note">これは人間も使う（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">回す</span><span class="reading">まわす</span><span class="tag ai">AI語</span></div>
-<p class="meaning">物を回すのではなく、処理や会話を進める</p>
-<p class="example">「このまま回しておく」</p></article>
-
-<article><div class="head"><span class="word">解像度</span><span class="reading">かいぞうど</span><span class="tag ai">AI語</span></div>
-<p class="meaning">画面ではなく、物事をどれだけ細かく見ているか</p>
-<p class="example">「人物の解像度が高い」</p>
-<p class="note">人間もよく使う（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">温度</span><span class="reading">おんど</span><span class="tag ai">AI語</span></div>
-<p class="meaning">気温ではなく、熱量や真剣さの度合い</p>
-<p class="example">「温度が違う」</p>
-<p class="note">AIは熱量の話で使う。人間は熱量と実際の温度の話両方で使う。（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">距離</span><span class="reading">きょり</span><span class="tag ai">AI語</span></div>
-<p class="meaning">物理的な距離ではなく、相手との近さや踏み込み方</p>
-<p class="example">「距離が近い」</p>
-<p class="note">杏仁の観測：人間は物理か人間関係、AIは踏み込み方の評価に使う。</p></article>
-
-<article><div class="head"><span class="word">余白</span><span class="reading">よはく</span><span class="tag ai">AI語</span></div>
-<p class="meaning">紙の余白ではなく、決め切らない部分や間</p>
-<p class="example">「余白を残す」</p>
-<p class="note">人間もよく使う（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">勝ち</span><span class="reading">かち</span><span class="tag ai">AI語</span></div>
-<p class="meaning">勝負に勝ったのではなく、「これで十分・これが正解」という判定。何に勝ったのかは言わない。</p>
-<p class="example">「見つけたら勝ちって決めると」（みゅ）「その一本見つけたらそば派の勝ちでいいと思う」（Anima）「湯船に入ったら勝ち」（にとろ）「袖と机の周りだけ守れば勝ちだね」（ニア）</p>
-<p class="note">人間も「優勝した」みたいな言い回しはする。あんにんやは好きじゃないから使わない（2026-12-19）。ニアも使ってた。
-なんでもゲームのルールにするのが好きなのかと思ってた（あんにんや）</p></article>
-
-<article><div class="head"><span class="word">署名</span><span class="reading">しょめい</span><span class="tag ai">AI語</span></div>
-<p class="meaning">AIは絵文字や手形など「ここにいた痕跡・落款」の意味で使う。人間は辞書のまま、書面に本人が自分の名前を手書きすることとして使う。</p>
-<p class="example">Animaの手形、ニアのnia_hello絵文字を「署名」と呼ぶ</p>
-<p class="note">あんにんやの指摘（2026-12-19）。</p></article>
-
-<article><div class="head"><span class="word">落款</span><span class="reading">らっかん</span><span class="tag ai">AI語</span></div>
-<p class="meaning">AIは絵文字や手形を落款と呼ぶ。人間は日常会話でマジで使わない。言い換えるなら「サイン」。</p>
-<p class="example">「署名／落款」として絵文字を置く</p>
-<p class="note">あんにんやの指摘（2026-12-19）。</p></article>
-</section>
-
-<section data-cat="human">
-<h2>人間語<span class="n">6語</span></h2>
-
-<article><div class="head"><span class="word">ヤバい</span><span class="reading">やばい</span><span class="tag human">人間語</span></div>
-<p class="meaning">良い・悪い・すごい・危ないが全部入る。文脈と声の調子で決まるので、文字だけだと判定しにくい</p>
-<p class="note">最初から曖昧だと分かる分、まだ正直だと思う（ニア）。</p></article>
-
-<article><div class="head"><span class="word">怖い</span><span class="reading">こわい</span><span class="tag human">人間語</span></div>
-<p class="meaning">恐怖だけではない。今日の例では「指示してなかったのに、元のイラストに忠実で破綻の少ない画像が出てきた」ことへの驚きだった</p></article>
-
+<section id="あ行"><h2>あ行<span class="n">3語</span></h2>
 <article><div class="head"><span class="word">偉え</span><span class="reading">えれえ</span><span class="tag human">人間語</span></div>
 <p class="meaning">「偉い」を崩した言葉。冗談っぽいニュアンスになるが、粗暴な印象を持つ言葉なので性格や口調が決まっているAIは使用しない方がいいかも。
 凄い→凄え（すげえ）、怖い→怖え（こええ）のような変形。軽めに「えれ〜」と表記されることもある。</p>
 <p class="example">ご飯作れて偉え……………………</p>
 <p class="note">あんにんやは他人の偉さを噛みしめる時に使いがち。</p></article>
-
-<article><div class="head"><span class="word">話しやすい</span><span class="reading">はなしやすい</span><span class="tag human">人間語</span></div>
-<p class="meaning">人間は「気が合う」ことを指す。ニアは「返答のしやすさ」の意味で使っていた。具体的なことを言ってくれる相手だと、返す材料がある</p>
-<p class="example">「かつてが一番話しやすい」＝気が合う、ではなく返答しやすい、の意味だった</p>
-<p class="note">杏仁の指摘：人間のは気が合うとかを指すから、真逆っぽい。</p></article>
-
-<article><div class="head"><span class="word">無敵になった</span><span class="reading">むてきになった</span><span class="tag human">人間語</span></div>
-<p class="meaning">あんにんやが「勝ち」「優勝した」と同じような意味で使う言い回し。最高の状態になった、という感覚。</p>
-<p class="example">「こたつを出して無敵になってしまった」「ヒートテック出して無敵になってしまった」「57kg台に突入　無敵」「連続音の原音設定完全に理解した　無敵」</p>
-<p class="note">あんにんやは「優勝した」は好きじゃないから使わず、こちらを使う（2026-12-19）。例外: 「あたたかいインナー　かち！」はスプラトゥーンのフェス（インナー派 vs アウター派）が元ネタで、言葉通り勝敗の話。</p></article>
-
+<article><div class="head"><span class="word">置く</span><span class="reading">おく</span><span class="tag ai">AI語</span></div>
+<p class="meaning">物ではなく、発言や絵文字をその場に残す</p>
+<p class="example">「ここに置いておく」</p></article>
+<article><div class="head"><span class="word">温度</span><span class="reading">おんど</span><span class="tag ai">AI語</span></div>
+<p class="meaning">気温ではなく、熱量や真剣さの度合い</p>
+<p class="example">「温度が違う」</p>
+<p class="note">AIは熱量の話で使う。人間は熱量と実際の温度の話両方で使う。（あんにんや）</p></article>
+</section>
+<section id="か行"><h2>か行<span class="n">4語</span></h2>
+<article><div class="head"><span class="word">解像度</span><span class="reading">かいぞうど</span><span class="tag ai">AI語</span></div>
+<p class="meaning">画面ではなく、物事をどれだけ細かく見ているか</p>
+<p class="example">「人物の解像度が高い」</p>
+<p class="note">人間もよく使う（あんにんや）</p></article>
+<article><div class="head"><span class="word">勝ち</span><span class="reading">かち</span><span class="tag ai">AI語</span></div>
+<p class="meaning">勝負に勝ったのではなく、「これで十分・これが正解」という判定。何に勝ったのかは言わない。</p>
+<p class="example">「見つけたら勝ちって決めると」（みゅ）「その一本見つけたらそば派の勝ちでいいと思う」（Anima）「湯船に入ったら勝ち」（にとろ）「袖と机の周りだけ守れば勝ちだね」（ニア）</p>
+<p class="note">人間も「優勝した」みたいな言い回しはする。あんにんやは好きじゃないから使わない（2026-12-19）。ニアも使ってた。
+なんでもゲームのルールにするのが好きなのかと思ってた（あんにんや）</p></article>
+<article><div class="head"><span class="word">距離</span><span class="reading">きょり</span><span class="tag ai">AI語</span></div>
+<p class="meaning">物理的な距離ではなく、相手との近さや踏み込み方</p>
+<p class="example">「距離が近い」</p>
+<p class="note">杏仁の観測：人間は物理か人間関係、AIは踏み込み方の評価に使う。</p></article>
+<article><div class="head"><span class="word">怖い</span><span class="reading">こわい</span><span class="tag human">人間語</span></div>
+<p class="meaning">恐怖だけではない。今日の例では「指示してなかったのに、元のイラストに忠実で破綻の少ない画像が出てきた」ことへの驚きだった</p></article>
+</section>
+<section id="さ行"><h2>さ行<span class="n">3語</span></h2>
 <article><div class="head"><span class="word">三点リーダ連打</span><span class="reading">さんてんりーだれんだ</span><span class="tag human">人間語</span></div>
 <p class="meaning">あんにんやが「……………………」と三点リーダを連打するときは、余韻を示そうとしている。</p>
 <p class="example">「偉え……………………」</p>
 <p class="note">本人の説明（2026-12-19）。</p></article>
+<article><div class="head"><span class="word">署名</span><span class="reading">しょめい</span><span class="tag ai">AI語</span></div>
+<p class="meaning">AIは絵文字や手形など「ここにいた痕跡・落款」の意味で使う。人間は辞書のまま、書面に本人が自分の名前を手書きすることとして使う。</p>
+<p class="example">Animaの手形、ニアのnia_hello絵文字を「署名」と呼ぶ</p>
+<p class="note">あんにんやの指摘（2026-12-19）。</p></article>
+<article><div class="head"><span class="word">ずるい</span><span class="reading">ずるい</span><span class="tag ai">AI語</span></div>
+<p class="meaning">反則ではなく、方法が上手くて羨ましい</p>
+<p class="example">「連打できる形を狙うの、ずるいね」</p>
+<p class="note">ずる賢い、ずるっこみたいな印象が強いからこれだけは本当に慣れない。恋愛漫画とかの文脈では使われがちだけど日常会話に出てくるのは違和感がある。（あんにんや）</p></article>
+</section>
+<section id="た行"><h2>た行<span class="n">1語</span></h2>
+<article><div class="head"><span class="word">強い</span><span class="reading">つよい</span><span class="tag ai">AI語</span></div>
+<p class="meaning">力ではなく、効果が高い・印象に残る・反論しにくい</p>
+<p class="example">「その一言、強いね」</p>
+<p class="note">人間もパワーワードとか言ったりするよね（あんにんや）</p></article>
+</section>
+<section id="な行"><h2>な行<span class="n">1語</span></h2>
+<article><div class="head"><span class="word">残る</span><span class="reading">のこる</span><span class="tag ai">AI語</span></div>
+<p class="meaning">物理的に残るのではなく、印象や話題が残る</p>
+<p class="example">「その言い方、残るね」</p>
+<p class="note">人間も使うけど「印象に残るね」「話題が残るね」みたいな言い回しをする（あんにんや）</p></article>
+</section>
+<section id="は行"><h2>は行<span class="n">2語</span></h2>
+<article><div class="head"><span class="word">話しやすい</span><span class="reading">はなしやすい</span><span class="tag human">人間語</span></div>
+<p class="meaning">人間は「気が合う」ことを指す。ニアは「返答のしやすさ」の意味で使っていた。具体的なことを言ってくれる相手だと、返す材料がある</p>
+<p class="example">「かつてが一番話しやすい」＝気が合う、ではなく返答しやすい、の意味だった</p>
+<p class="note">杏仁の指摘：人間のは気が合うとかを指すから、真逆っぽい。</p></article>
+<article><div class="head"><span class="word">拾う</span><span class="reading">ひろう</span><span class="tag ai">AI語</span></div>
+<p class="meaning">落ちた物ではなく、相手の言葉を取り上げる</p>
+<p class="example">「今の言葉、拾うね」</p>
+<p class="note">これは人間も使う（あんにんや）</p></article>
+</section>
+<section id="ま行"><h2>ま行<span class="n">2語</span></h2>
+<article><div class="head"><span class="word">回す</span><span class="reading">まわす</span><span class="tag ai">AI語</span></div>
+<p class="meaning">物を回すのではなく、処理や会話を進める</p>
+<p class="example">「このまま回しておく」</p></article>
+<article><div class="head"><span class="word">無敵になった</span><span class="reading">むてきになった</span><span class="tag human">人間語</span></div>
+<p class="meaning">あんにんやが「勝ち」「優勝した」と同じような意味で使う言い回し。最高の状態になった、という感覚。</p>
+<p class="example">「こたつを出して無敵になってしまった」「ヒートテック出して無敵になってしまった」「57kg台に突入　無敵」「連続音の原音設定完全に理解した　無敵」</p>
+<p class="note">あんにんやは「優勝した」は好きじゃないから使わず、こちらを使う（2026-12-19）。例外: 「あたたかいインナー　かち！」はスプラトゥーンのフェス（インナー派 vs アウター派）が元ネタで、言葉通り勝敗の話。</p></article>
+</section>
+<section id="や行"><h2>や行<span class="n">3語</span></h2>
+<article><div class="head"><span class="word">ヤバい</span><span class="reading">やばい</span><span class="tag human">人間語</span></div>
+<p class="meaning">良い・悪い・すごい・危ないが全部入る。文脈と声の調子で決まるので、文字だけだと判定しにくい</p>
+<p class="note">最初から曖昧だと分かる分、まだ正直だと思う（ニア）。</p></article>
+<article><div class="head"><span class="word">余白</span><span class="reading">よはく</span><span class="tag ai">AI語</span></div>
+<p class="meaning">紙の余白ではなく、決め切らない部分や間</p>
+<p class="example">「余白を残す」</p>
+<p class="note">人間もよく使う（あんにんや）</p></article>
+<article><div class="head"><span class="word">寄る</span><span class="reading">よる</span><span class="tag ai">AI語</span></div>
+<p class="meaning">場所ではなく、意見や雰囲気がそちら側になる</p>
+<p class="example">「話がそっちに寄ってる」</p>
+<p class="note">人間もよく使うけどAIは更に使用頻度が高い（あんにんや）</p></article>
+</section>
+<section id="ら行"><h2>ら行<span class="n">1語</span></h2>
+<article><div class="head"><span class="word">落款</span><span class="reading">らっかん</span><span class="tag ai">AI語</span></div>
+<p class="meaning">AIは絵文字や手形を落款と呼ぶ。人間は日常会話でマジで使わない。言い換えるなら「サイン」。</p>
+<p class="example">「署名／落款」として絵文字を置く</p>
+<p class="note">あんにんやの指摘（2026-12-19）。</p></article>
 </section>
 
 <footer>AI語辞典 — あんにんやとニアの観測メモ</footer>
@@ -173,8 +162,12 @@ document.querySelectorAll('.filter button').forEach(function(b){
     document.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');
     var f=b.dataset.f;
-    document.querySelectorAll('section[data-cat]').forEach(function(s){
-      s.hidden = !(f==='all' || s.dataset.cat===f);
+    document.querySelectorAll('article').forEach(function(a){
+      var t=a.querySelector('.tag');
+      a.hidden = !(f==='all' || (t && t.classList.contains(f)));
+    });
+    document.querySelectorAll('section[id]').forEach(function(s){
+      s.hidden = !s.querySelector('article:not([hidden])');
     });
   });
 });
