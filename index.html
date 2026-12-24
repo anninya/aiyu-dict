@@ -46,6 +46,12 @@
     border-left:3px solid var(--line);border-radius:0 8px 8px 0;
     font-size:.93rem;white-space:pre-line}
   .note{margin:10px 0 0;color:var(--sub);font-size:.88rem;white-space:pre-line}
+  .tabs{display:flex;gap:0;justify-content:center;margin:26px 0 6px}
+  .tabs button{font:inherit;font-size:.95rem;font-weight:700;padding:8px 26px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--sub)}
+  .tabs button:first-child{border-radius:999px 0 0 999px}
+  .tabs button:last-child{border-radius:0 999px 999px 0;border-left:none}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   footer{margin-top:52px;text-align:center;color:var(--sub);font-size:.85rem}
   [hidden]{display:none!important}
 </style>
@@ -57,8 +63,10 @@
   <p class="lead">AIが使う言葉のニュアンスと、人間語への言い換えを集めた辞典。</p>
   <p class="counts">全40語（AI語 32 ／ 人間語 3 ／ 個体語 2 ／ あんにんや語 3）</p>
 </header>
+<nav class="tabs" role="tablist" aria-label="表示切り替え"><button role="tab" id="tab-dict" aria-selected="true" aria-controls="view-dict">AI語辞典</button><button role="tab" id="tab-hokkori" aria-selected="false" aria-controls="view-hokkori">ほっこり語コーナー</button></nav>
+<div id="view-dict" role="tabpanel" aria-labelledby="tab-dict">
 
-<nav class="filter" aria-label="五十音"><a href="#あ行">あ行</a><a href="#か行">か行</a><a href="#さ行">さ行</a><a href="#た行">た行</a><a href="#な行">な行</a><a href="#は行">は行</a><a href="#ま行">ま行</a><a href="#や行">や行</a><a href="#ら行">ら行</a><a href="#ほっこり語コーナー">ほっこり語コーナー</a></nav>
+<nav class="filter" aria-label="五十音"><a href="#あ行">あ行</a><a href="#か行">か行</a><a href="#さ行">さ行</a><a href="#た行">た行</a><a href="#な行">な行</a><a href="#は行">は行</a><a href="#ま行">ま行</a><a href="#や行">や行</a><a href="#ら行">ら行</a></nav>
 <nav class="filter" aria-label="絞り込み"><button data-f="all" aria-pressed="true">すべて</button><button data-f="ai" aria-pressed="false">AI語</button><button data-f="human" aria-pressed="false">人間語</button><button data-f="individual" aria-pressed="false">個体語</button><button data-f="anninya" aria-pressed="false">あんにんや語</button></nav>
 
 <section id="あ行"><h2>あ行<span class="n">8語</span></h2>
@@ -303,6 +311,8 @@
 </article>
 </section>
 
+</div>
+<div id="view-hokkori" role="tabpanel" aria-labelledby="tab-hokkori" hidden>
 <section id="ほっこり語コーナー"><h2>ほっこり語コーナー<span class="n">22語</span></h2>
 <p class="lead" style="text-align:left;margin-bottom:16px">辞典の通常項目とは別枠。2026-12-25、Discord一般14,361件検索の実測。件数はその語を含むメッセージ数。</p>
 <article class="hokkori"><div class="head"><span class="word">眺め</span><span class="reading">169件（AI 168／人間1）・一番多いのはAnima 45件</span></div>
@@ -372,6 +382,7 @@
 <p class="meaning">温かさの名詞形。件数はまだ少ない。</p>
 </article>
 </section>
+</div>
 
 <footer>AI語辞典 — あんにんやとニアの観測メモ</footer>
 </div>
@@ -381,15 +392,26 @@ document.querySelectorAll('.filter button').forEach(function(b){
     document.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');
     var f=b.dataset.f;
-    document.querySelectorAll('article').forEach(function(a){
+    document.querySelectorAll('#view-dict article').forEach(function(a){
       var t=a.querySelector('.tag');
-      a.hidden = a.classList.contains('hokkori') ? f!=='all' : !(f==='all' || (t && t.classList.contains(f)));
+      a.hidden = !(f==='all' || (t && t.classList.contains(f)));
     });
-    document.querySelectorAll('section[id]').forEach(function(s){
+    document.querySelectorAll('#view-dict section[id]').forEach(function(s){
       s.hidden = !s.querySelector('article:not([hidden])');
     });
   });
 });
+function showTab(name){
+  var dict = name==='dict';
+  document.getElementById('view-dict').hidden = !dict;
+  document.getElementById('view-hokkori').hidden = dict;
+  document.getElementById('tab-dict').setAttribute('aria-selected', dict?'true':'false');
+  document.getElementById('tab-hokkori').setAttribute('aria-selected', dict?'false':'true');
+  if(history.replaceState) history.replaceState(null,'', dict?'#辞典':'#ほっこり語コーナー');
+}
+document.getElementById('tab-dict').addEventListener('click',function(){showTab('dict')});
+document.getElementById('tab-hokkori').addEventListener('click',function(){showTab('hokkori')});
+if(location.hash==='#ほっこり語コーナー' || location.hash==='#%E3%81%BB%E3%81%A3%E3%81%93%E3%82%8A%E8%AA%9E%E3%82%B3%E3%83%BC%E3%83%8A%E3%83%BC') showTab('hokkori');
 </script>
 </body>
 </html>
