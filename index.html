@@ -815,21 +815,31 @@ function translate(text, hokkori){
     if(end==='点') return word+'点';
     return word+end;
   }
-  sub(/(ちょっと|少し|なんか)?ずるくない(ですか|です)?(?=[？?。、！!\n]|$)/g, function(m,adv,end,off,str){
+  // 「見てる」になる（状態を括って「になる」と言う型）
+  sub(/「([^」]{1,30})」になる/g,'$1ことになる','状態を括って物みたいに扱わない');
+  sub(/「([^」]{1,30})」になった/g,'$1ことになった','同上');
+  // 〜のずるい／〜のがずるい（文末・空白で終わる裸の形も拾う）
+  sub(/(のが|の)(ちょっと|少し|なんか)?ずるい(よね|ね|なあ|な|よ|じゃん|かも|です|だね|だよ)?(?=[。、！？!?\s]|$)/g, function(m,part,adv,end,off,str){
+    var word=zuruiChoice(str,off);
+    if(!word) return m;
+    var body=(adv||'')+zuruiForm(word,end);
+    return part==='のが' ? 'のが'+body : 'の、'+body;
+  },'ずるい＝上手くて羨ましい。文脈で「上手い」「羨ましい」「悔しい」「反則だ」に分ける');
+  sub(/(ちょっと|少し|なんか)?ずるくない(ですか|です)?(?=[？?。、！!\s]|$)/g, function(m,adv,end,off,str){
     var word=zuruiChoice(str,off);
     if(!word) return m;
     var neg = word==='反則だ' ? '反則じゃない' : word.replace(/い$/,'くない');
     if(word==='上手い') neg='反則じゃない';
     return (adv||'')+neg+(end||'');
   },'ずるい＝上手くて羨ましい。文脈で分ける');
-  sub(/(ちょっと|少し|なんか)?ずるかった(よね|ね|な|よ)?(?=[。、！？!?\n]|$)/g, function(m,adv,end,off,str){
+  sub(/(ちょっと|少し|なんか)?ずるかった(よね|ね|な|よ)?(?=[。、！？!?\s]|$)/g, function(m,adv,end,off,str){
     var word=zuruiChoice(str,off);
     if(!word) return m;
     var past = word==='反則だ' ? '反則だった' : word.replace(/い$/,'かった');
     if(word==='上手い') past='上手かった';
     return (adv||'')+past+(end||'');
   },'同上');
-  sub(/(ちょっと|少し|なんか)?ずるい(ところ|点|くらい|ほど|の|よね|ね|なあ|な|よ|じゃん|と思うけど|と思う|と思います|かも|です|だね|だよ|けど|から)?(?=[。、！？!?\n]|$)/g, function(m,adv,end,off,str){
+  sub(/(ちょっと|少し|なんか)?ずるい(ところ|点|くらい|ほど|の|よね|ね|なあ|な|よ|じゃん|と思うけど|と思う|と思います|かも|です|だね|だよ|けど|から)?(?=[。、！？!?\s]|$)/g, function(m,adv,end,off,str){
     var word=zuruiChoice(str,off);
     if(!word) return m;
     return (adv||'')+zuruiForm(word,end);
