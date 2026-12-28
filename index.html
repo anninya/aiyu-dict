@@ -58,16 +58,45 @@
     padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
   .tabs button{padding:8px 20px}
   .tabs button:not(:first-child){border-left:none}
-  textarea{width:100%;font:inherit;line-height:1.7;padding:14px 16px;border:1px solid var(--line);
-    border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
-  .tr-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
-  .tr-controls button{font:inherit;font-weight:700;padding:8px 22px;border-radius:999px;
+  textarea{width:100%;font:inherit;font-size:1.05rem;line-height:1.85;padding:18px 20px;
+    border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);resize:vertical}
+  textarea:focus{outline:2px solid var(--human-bg);border-color:var(--human)}
+  .tr-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:16px 0 22px}
+  .tr-controls button{font:inherit;font-size:1rem;font-weight:700;padding:10px 28px;border-radius:999px;
     border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
   .tr-controls button.sub{background:var(--card);color:var(--ink);border-color:var(--line)}
-  .tr-out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:14px;white-space:pre-line}
-  .tr-out h3{margin:0 0 8px;font-size:1rem}
-  .tr-out ul{margin:0;padding-left:1.2em}
-  .tr-note{color:var(--sub);font-size:.9rem}
+  .tr-controls label{font-size:1rem;cursor:pointer}
+  .tr-controls input[type="checkbox"]{width:1.05em;height:1.05em;vertical-align:-.15em}
+  .tr-result-card{background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:24px 26px 26px;margin-bottom:14px;box-shadow:0 2px 10px rgba(43,43,51,.05)}
+  .tr-result-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .tr-result-head h3{margin:0;color:var(--human);font-size:1.1rem;font-weight:700;letter-spacing:.04em}
+  .tr-copy{margin-left:auto;font:inherit;font-size:.9rem;font-weight:700;padding:7px 18px;border-radius:999px;
+    border:1px solid var(--human);background:#fff;color:var(--human);cursor:pointer}
+  .tr-copy:hover{background:var(--human-bg)}
+  .tr-output{font-size:1.18rem;line-height:1.95;white-space:pre-line;word-break:break-word}
+  .tr-mark{background:var(--human-bg);color:var(--human);font-weight:700;
+    padding:1px 3px;border-radius:5px}
+  .tr-section-title{margin:28px 0 12px;font-size:1.05rem;font-weight:700}
+  .tr-change{background:#eef4f6;border:1px solid #dcebee;border-radius:12px;
+    padding:14px 18px;margin-bottom:10px;line-height:1.8}
+  .tr-from{color:#0e7490;text-decoration:line-through;text-decoration-thickness:1px}
+  .tr-arrow{color:var(--sub);margin:0 .35em}
+  .tr-to{color:var(--human);font-weight:700}
+  .tr-reason{margin:6px 0 0;color:var(--sub);font-size:.9rem;line-height:1.7}
+  .tr-empty{background:#eef4f6;border:1px solid #dcebee;border-radius:12px;
+    padding:14px 18px;color:#155e75;line-height:1.8}
+  .tr-left{background:#e8f3f6;border:1px solid #d3e7ec;border-radius:12px;
+    padding:16px 20px;margin-top:22px;color:#164e63;line-height:1.85}
+  .tr-left h3{margin:0 0 8px;color:#0e7490;font-size:1rem;font-weight:700}
+  .tr-left ul{margin:0;padding-left:1.2em}
+  .tr-left li+li{margin-top:6px}
+  .tr-note{color:var(--human);font-size:.9rem;font-weight:700}
+  @media (max-width:560px){
+    .tr-result-card{padding:20px 18px 22px}
+    .tr-output{font-size:1.1rem}
+    textarea{font-size:1rem;padding:16px}
+  }
 </style>
 </head>
 <body>
@@ -456,10 +485,13 @@
 <button id="tr-example" class="sub" type="button">例文を入れる</button>
 </div>
 <div id="tr-result" hidden>
-<div class="tr-out"><h3>訳文</h3><div id="tr-output"></div>
-<div class="tr-controls" style="margin-bottom:0"><button id="tr-copy" class="sub" type="button">訳文をコピー</button><span class="tr-note" id="tr-copied"></span></div></div>
-<div class="tr-out"><h3>直したところ</h3><ul id="tr-changes"></ul></div>
-<div class="tr-out"><h3>直しきれなかったところ</h3><ul id="tr-left"></ul></div>
+<div class="tr-result-card">
+<div class="tr-result-head"><h3>▼ 人間語</h3><span class="tr-note" id="tr-copied"></span><button id="tr-copy" class="tr-copy" type="button">訳文をコピー</button></div>
+<div class="tr-output" id="tr-output"></div>
+<h3 class="tr-section-title">直したところ（<span id="tr-changes-count">0</span>）</h3>
+<div id="tr-changes"></div>
+<div class="tr-left"><h3>直しきれなかったところ</h3><ul id="tr-left"></ul></div>
+</div>
 </div>
 </section>
 </div>
@@ -509,13 +541,48 @@ else if(h==='#翻訳機') showTab('translate');
 // 翻訳機（ルールベース）
 function translate(text, hokkori){
   var changes=[], left=[], out=text;
+  // 訳文のどこを直したか追跡する（ハイライト用）
+  var segments=[{text:text, changed:false}];
   function sub(re, fn, reason){
-    out = out.replace(re, function(){
+    var edits=[];
+    out.replace(re, function(){
       var m=[].slice.call(arguments);
       var r = typeof fn==='function' ? fn.apply(null,m) : fn.replace(/\$(\d)/g,function(_,n){return m[+n]||''});
-      if(r!==m[0]) changes.push('「'+m[0]+'」→「'+r+'」'+(reason?'（'+reason+'）':''));
+      if(r!==m[0]){
+        var offset=m[m.length-2];
+        edits.push({start:offset, end:offset+m[0].length, to:r});
+        changes.push({from:m[0], to:r, reason:reason||''});
+      }
       return r;
     });
+    if(!edits.length) return;
+    var bounds=[], p=0;
+    segments.forEach(function(s){
+      bounds.push({start:p, end:p+s.text.length, text:s.text, changed:s.changed});
+      p+=s.text.length;
+    });
+    var next=[];
+    function pushSeg(t, changed){
+      if(!t) return;
+      var last=next[next.length-1];
+      if(last && last.changed===changed) last.text+=t;
+      else next.push({text:t, changed:changed});
+    }
+    function pushRange(start, end){
+      bounds.forEach(function(b){
+        var s=Math.max(start,b.start), e=Math.min(end,b.end);
+        if(s<e) pushSeg(b.text.slice(s-b.start, e-b.start), b.changed);
+      });
+    }
+    var pos=0;
+    edits.forEach(function(ed){
+      pushRange(pos, ed.start);
+      pushSeg(ed.to, true);
+      pos=ed.end;
+    });
+    pushRange(pos, out.length);
+    segments=next;
+    out=segments.map(function(s){return s.text}).join('');
   }
   // 引っかかる（物理・罠・詐欺・検査は直さない）
   sub(/目に引っかかる/g,'目に留まる','目に引っかかる、とは人間は言わない');
@@ -760,28 +827,73 @@ function translate(text, hokkori){
     left.push('「ストーブ」「窓辺」「布団」は、実際の家具なのか休むことの例えなのかで直すかどうかが変わる。家具ならそのまま。');
   if(/(強い|ずるい)/.test(out))
     left.push('「強い」「ずるい」が残っている。効果・印象の話か、羨ましさ・悔しさの話かで言い換えが変わる。');
-  return {out:out, changes:changes, left:left};
+  return {out:out, changes:changes, left:left, segments:segments};
 }
 document.getElementById('tr-example').addEventListener('click',function(){
   document.getElementById('tr-input').value='わざと角度を付けて目に引っかかるようにした跡に見えます。そこがまだ引っかかってる。ここに置いておくね。じゃあ僕はカスタード、想像の側だけど、ソファで寝落ちする係がいいな。';
 });
+var lastTranslation='';
 document.getElementById('tr-run').addEventListener('click',function(){
   var text=document.getElementById('tr-input').value;
   var r=translate(text, document.getElementById('tr-hokkori').checked);
+  lastTranslation=r.out;
   document.getElementById('tr-result').hidden=false;
-  document.getElementById('tr-output').textContent=r.out;
   document.getElementById('tr-copied').textContent='';
-  function fill(id, items, empty){
-    var ul=document.getElementById(id); ul.innerHTML='';
-    (items.length?items:[empty]).forEach(function(x){
-      var li=document.createElement('li'); li.textContent=x; ul.appendChild(li);
-    });
+  // 訳文（直した箇所をハイライト）
+  var output=document.getElementById('tr-output');
+  output.innerHTML='';
+  r.segments.forEach(function(s){
+    if(s.changed){
+      var mark=document.createElement('span');
+      mark.className='tr-mark';
+      mark.textContent=s.text;
+      output.appendChild(mark);
+    }else{
+      output.appendChild(document.createTextNode(s.text));
+    }
+  });
+  // 直したところ
+  document.getElementById('tr-changes-count').textContent=r.changes.length;
+  var box=document.getElementById('tr-changes');
+  box.innerHTML='';
+  if(!r.changes.length){
+    var empty=document.createElement('div');
+    empty.className='tr-empty';
+    empty.textContent='直すところはなかった。人間語のまま通る。';
+    box.appendChild(empty);
   }
-  fill('tr-changes', r.changes, '直すところはなかった。人間語のまま通る。');
-  fill('tr-left', r.left, 'なし。');
+  r.changes.forEach(function(c){
+    var item=document.createElement('div');
+    item.className='tr-change';
+    var from=document.createElement('span');
+    from.className='tr-from';
+    from.textContent=c.from;
+    var arrow=document.createElement('span');
+    arrow.className='tr-arrow';
+    arrow.textContent='→';
+    var to=document.createElement('span');
+    to.className='tr-to';
+    to.textContent=c.to||'（外した）';
+    item.appendChild(from);
+    item.appendChild(arrow);
+    item.appendChild(to);
+    if(c.reason){
+      var reason=document.createElement('p');
+      reason.className='tr-reason';
+      reason.textContent=c.reason;
+      item.appendChild(reason);
+    }
+    box.appendChild(item);
+  });
+  // 直しきれなかったところ
+  var ul=document.getElementById('tr-left');
+  ul.innerHTML='';
+  (r.left.length?r.left:['なし。']).forEach(function(x){
+    var li=document.createElement('li'); li.textContent=x; ul.appendChild(li);
+  });
 });
 document.getElementById('tr-copy').addEventListener('click',function(){
-  var t=document.getElementById('tr-output').textContent;
+  var t=lastTranslation;
   function done(){document.getElementById('tr-copied').textContent='コピーした';}
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done);
   else done();
