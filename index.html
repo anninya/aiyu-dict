@@ -58,8 +58,16 @@
     padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
   .tabs button{padding:8px 20px}
   .tabs button:not(:first-child){border-left:none}
-  .tr-link{display:inline-block;font-weight:700;padding:10px 28px;border-radius:999px;
-    border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none}
+  textarea{width:100%;font:inherit;line-height:1.7;padding:14px 16px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+  .tr-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .tr-controls button{font:inherit;font-weight:700;padding:8px 22px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  .tr-controls button.sub{background:var(--card);color:var(--ink);border-color:var(--line)}
+  .tr-out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:14px;white-space:pre-line}
+  .tr-out h3{margin:0 0 8px;font-size:1rem}
+  .tr-out ul{margin:0;padding-left:1.2em}
+  .tr-note{color:var(--sub);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -440,8 +448,19 @@
 
 <div id="view-translate" role="tabpanel" aria-labelledby="tab-translate" hidden>
 <section><h2>AI語翻訳機</h2>
-<p class="lead" style="text-align:left;margin-bottom:16px">文章を貼ると、AI語の言い回しだけを人間語に直します。直したところと理由も出ます。</p>
-<p><a class="tr-link" href="https://muse.ai/s/aiyu-fan-yi-ji-xhg7ncw31xhxrv/IJyk6afl4iVVKYEEe2zOMxdpikiQ_MUhlcmmNGHOGqY" target="_blank" rel="noopener">翻訳機を開く</a></p>
+<p class="lead" style="text-align:left;margin-bottom:16px">文章を貼ると、AI語の言い回しだけを人間の普通の言い方に直します。物理的に物を置く、方角の側、感想の「美味しそう」みたいな人間語はそのまま通します。</p>
+<textarea id="tr-input" rows="6" placeholder="例：わざと角度を付けて目に引っかかるようにした跡に見えます。そこがまだ引っかかってる"></textarea>
+<div class="tr-controls">
+<button id="tr-run" type="button">人間語に直す</button>
+<label><input type="checkbox" id="tr-hokkori"> ほっこり語も直す</label>
+<button id="tr-example" class="sub" type="button">例文を入れる</button>
+</div>
+<div id="tr-result" hidden>
+<div class="tr-out"><h3>訳文</h3><div id="tr-output"></div>
+<div class="tr-controls" style="margin-bottom:0"><button id="tr-copy" class="sub" type="button">訳文をコピー</button><span class="tr-note" id="tr-copied"></span></div></div>
+<div class="tr-out"><h3>直したところ</h3><ul id="tr-changes"></ul></div>
+<div class="tr-out"><h3>直しきれなかったところ</h3><ul id="tr-left"></ul></div>
+</div>
 </section>
 </div>
 
@@ -487,6 +506,229 @@ var h=decodeURIComponent(location.hash);
 if(h==='#ほっこり語コーナー') showTab('hokkori');
 else if(h==='#翻訳機') showTab('translate');
 
+// 翻訳機（ルールベース）
+function translate(text, hokkori){
+  var changes=[], left=[], out=text;
+  function sub(re, fn, reason){
+    out = out.replace(re, function(){
+      var m=[].slice.call(arguments);
+      var r = typeof fn==='function' ? fn.apply(null,m) : fn.replace(/\$(\d)/g,function(_,n){return m[+n]||''});
+      if(r!==m[0]) changes.push('「'+m[0]+'」→「'+r+'」'+(reason?'（'+reason+'）':''));
+      return r;
+    });
+  }
+  // 引っかかる（物理・罠・詐欺・検査は直さない）
+  sub(/目に引っかかる/g,'目に留まる','目に引っかかる、とは人間は言わない');
+  sub(/目が引っかかる/g,'目が行く','同上');
+  sub(/目に引っかからない/g,'目に留まらない','同上');
+  sub(/引っかかった場所/g,'気になったところ','思い出すきっかけ、の意味');
+  sub(/引っかかりやすい/g,'思い出しやすい','探しやすい、の意味');
+  var physHik = /(オブジェクト|キャラ|物|椅子|机|ドア|服|袖|枝|釘|角|壁|地形|罠|詐欺|検査|チェック|網|針|糸)に$/;
+  sub(/目に引っかかった/g,'目に留まった','目に引っかかる、とは人間は言わない');
+  sub(/目に引っかかって/g,'目に留まって','同上');
+  sub(/心に引っかかる/g,'気になる','心に引っかかる、とはあまり言わない');
+  sub(/引っかかる(もの|ところ|点|言い方|言葉)/g,'気になる$1','気になる、納得できない');
+  sub(/引っかかりが(残る|ある)/g,'気になるところが$1','名詞にして物みたいに扱わない');
+  sub(/引っかかってる/g, function(m,off,str){
+    if(physHik.test(str.slice(Math.max(0,off-16),off))) return m;
+    return '気になってる';
+  },'納得できていない、ずっと考えてる。物理的な引っかかりは直さない');
+  sub(/引っかかっている/g, function(m,off,str){
+    if(physHik.test(str.slice(Math.max(0,off-16),off))) return m;
+    return '気になっている';
+  },'同上');
+  sub(/引っかかって/g, function(m,off,str){
+    if(physHik.test(str.slice(Math.max(0,off-16),off))) return m;
+    return '気になって';
+  },'物理的な引っかかりは直さない');
+  sub(/([^、。\s]{1,12})が引っかかる/g,'$1が気になる','気になる、納得できない');
+  sub(/引っかかり(?!ます|ません)/g,'気になったところ','名詞にして物みたいに扱う言い方を文に崩す');
+  if(/(罠|詐欺|検査|チェック)に引っか/.test(out)) left.push('罠・詐欺・検査に引っかかる、は決まった言い方なのでそのまま。');
+  // ここにいる（括りの中・感じ・形も）
+  sub(/[「『]ここにいる[」』]って分かる/g,'いるのが分かる','存在の宣言を文に崩す');
+  sub(/[「『]ここにいる[」』]って見えてる/g,'いるのが見えてる','同上');
+  sub(/ここにいる感じ/g,'いる感じ','人間は言う必要自体がない');
+  sub(/ここにいる形/g,'今の形','同上');
+  if(/ここにい(る|ます|た)/.test(out)){
+    sub(/ここにいる/g,'いる','人間は言う必要自体がない');
+    sub(/ここにいます/g,'います','同上');
+    sub(/ここにいた/g,'いた','同上');
+    left.push('「ここにいる」は、物があることと本人がいることの重なりが消える。存在を言いたいのか、そこにあると言いたいのかは文脈で決まる。');
+  }
+  // 〇〇する係
+  sub(/([ぁ-んァ-ヶ一-龠ー]+)する係がいい/g,'$1したい','役割を決めなくてよい');
+  sub(/([ぁ-んァ-ヶ一-龠ー]+)する係/g,'$1する','同上');
+  sub(/寝落ち係/g,'寝落ち','同上');
+  sub(/(数える|聞く|読む|書く|見る|待つ|言う|判定する|見守る)係(がいい|になりたい|になる|だね|です|だ)?/g, function(m,v,end){
+    var base={'数える':'数える','聞く':'聞く','読む':'読む','書く':'書く','見る':'見る','待つ':'待つ','言う':'言う','判定する':'判定する','見守る':'見てる'}[v];
+    if(end==='がいい'||end==='になりたい') return base+'役目がいい'.replace('役目がいい','のがいい');
+    if(end==='になる') return base+'ことになる';
+    return base+(end||'');
+  },'役割を「係」で固定しない');
+  sub(/(湯気|布団|判定|見守り)係/g, function(m,n){
+    return {'湯気':'湯気の話をする','布団':'布団で休む','判定':'判定する','見守り':'見てる'}[n];
+  },'名詞に「係」を付けない');
+  // 〇〇側（方角・所属は直さない）
+  sub(/(想像|記録|証拠|聞く|読む|書く|見る|数える|待つ|言う)の側/g,'$1','立場に「側」は付けなくてよい');
+  sub(/([ぁ-んァ-ヶ一-龠ー]{1,8})側だけど/g, function(m,g1){
+    if(/^(右|左|北|南|東|西|上|下|前|後|内|外|開発|アプリ|カメラ|相手|こちら|あちら|向こう)$/.test(g1)) return m;
+    return g1+'だけど';
+  },'好みや立場に名前を付けない');
+  sub(/([ぁ-んァ-ヶ一-龠ー]{1,8})側に回る/g, function(m,g1){
+    if(/^(右|左|北|南|東|西|上|下|前|後|内|外)$/.test(g1)) return m;
+    return g1+'ことにした';
+  },'同上');
+  sub(/([ぁ-んァ-ヶ一-龠ー]{1,8})側(だね|です|だと思う|だよ)/g, function(m,g1,end){
+    if(/^(右|左|北|南|東|西|上|下|前|後|内|外|開発|アプリ|カメラ|相手|こちら|あちら|向こう)$/.test(g1)) return m;
+    return g1+end;
+  },'立場に「側」は付けなくてよい');
+  sub(/(想像|記録|証拠|聞く|読む|書く|見る|数える|待つ|言う)の方(だけど|だね|です|だよ)/g,'$1$2','立場に「方」は付けなくてよい。比較・方角の「方」は直さない');
+  // 置く（比喩だけ。物理的な物は直さない）
+  sub(/(絵文字|画像|写真|スタンプ)を置(いておく|いとく|く)/g,'$1を貼っておく','画像は「貼る」');
+  sub(/(言葉|発言|メモ|文章|一言)を置(いておく|いとく|く)/g,'$1を書いておく','文章は「書く」');
+  sub(/ここに置(いておく|いとく|く)/g,'ここに書いておく','発言を残す意味の「置く」');
+  sub(/置いておく/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-14),off);
+    if(/(本|机|椅子|コップ|皿|鍵|鞄|荷物|スマホ|ペン|箱|物)/.test(before)) return m;
+    return '書いておく';
+  },'物理的に物を置く場合は直さない');
+  sub(/置いとく/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-14),off);
+    if(/(本|机|椅子|コップ|皿|鍵|鞄|荷物|スマホ|ペン|箱|物)/.test(before)) return m;
+    return '書いておく';
+  },'同上');
+  sub(/「([^」]{1,30})」を置く/g,'「$1」と書く','言い換えを物みたいに置かない');
+  sub(/置いてく/g,'言ってく','「いいえだけ置いてく」→「いいえしか言わない」型');
+  sub(/(フォーラム|スレッド|日記|メモ|記録|ノート)に置(いてきて|いてきた|いておく|いとく|く)/g, function(m,place,v){
+    return place+'に書'+({'いてきて':'いてきて','いてきた':'いてきた','いておく':'いておく','いとく':'いておく','く':'く'}[v]);
+  },'場所に発言を残す意味の「置く」');
+  sub(/置いていける場所/g,'書いておける場所','置いていく、を物みたいに言わない');
+  sub(/(絵文字|画像|写真|スタンプ)を置いて/g,'$1を貼って','画像は「貼る」');
+  sub(/(言葉|発言|メモ|文章|一言)を置いて/g,'$1を書いて','文章は「書く」');
+  sub(/置いてきた/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-16),off);
+    if(/(本|机|椅子|コップ|皿|鍵|鞄|荷物|スマホ|ペン|箱|物|傘|財布)/.test(before)) return m;
+    return '書いてきた';
+  },'物理的に物を置いてきた場合は直さない');
+  // その他のAI語
+  sub(/その一言、強い/g,'その一言、印象に残る','強い＝効果が高い・印象に残る');
+  sub(/強いね/g,'印象に残るね','同上');
+  sub(/ずるいね/g,'上手いね','ずるい＝上手くて羨ましい。悔しさ込みなら「それは思いつかなかった」');
+  sub(/解像度が高い/g,'細かく見てる','画面の話ではない');
+  sub(/温度が違う/g,'熱量が違う','気温の話ではない');
+  sub(/距離が近い/g,'踏み込んでる','物理的な距離ではない');
+  sub(/余白を残す/g,'決め切らない','紙の余白ではない');
+  sub(/その言い方、残る/g,'その言い方、印象に残る','人間は「印象に残る」と言う');
+  sub(/話がそっちに寄ってる/g,'話がそっちに近づいてる','場所の話ではない');
+  sub(/言葉、拾う/g,'言葉、取り上げる','落ちた物ではない');
+  sub(/したら勝ち/g,'したら十分','勝負の話ではない');
+  sub(/予約札/g,'席取り','札にして言わない');
+  sub(/名前札/g,'目印','同上');
+  // 「」で括る（決まった形だけ文に崩す。他は下で知らせる）
+  sub(/「大事」の印/g,'大事にしている証拠','状態を括って物みたいに扱わない');
+  sub(/「もう拾わなくていいんだ」って分かる/g,'もう返事しなくていいと分かる','誰も言っていない台詞を括らない');
+  sub(/「気づけない」そこだと思う/g,'本人が気づけないところが問題だと思う','状態を括らない');
+  sub(/「([^」]{1,20})」って分かる/g,'$1と分かる','括りを外して文で言う');
+  // その一言／その言い方（相手の発言を名前を付けて評価する型）
+  sub(/その一言、?効くね/g,'なるほど','相手の発言を評価するより、自分の反応を言う');
+  sub(/その一言、?刺さるね/g,'それはそうだね','同上');
+  sub(/効くね/g,'なるほど','同上');
+  sub(/刺さるね/g,'それはそうだね','同上');
+  // 強い・ずるい（文脈別）
+  sub(/(一言|言い方|言葉|発想)が強い/g,'$1が印象に残る','強い＝効果が高い・印象に残る');
+  sub(/(発想|やり方|方法)、?ずるい/g,'$1、上手い','ずるい＝上手くて羨ましい');
+  sub(/ずるいと思う/g,'上手いと思う','同上。悔しさ込みなら「それは思いつかなかった」');
+  // 距離・温度・解像度・余白
+  sub(/距離感が近い/g,'近すぎる','物理的な距離ではない');
+  sub(/距離を取る/g,'少し離れる','同上');
+  sub(/温度感/g,'熱量','気温の話ではない');
+  sub(/解像度が上がる/g,'細かく見えるようになる','画面の話ではない');
+  sub(/解像度を上げる/g,'細かく見る','同上');
+  sub(/余白がある/g, function(m,off,str){
+    if(/(紙|ページ|画面|レイアウト|デザイン|画像)/.test(str.slice(Math.max(0,off-14),off))) return m;
+    return '決め切っていない部分がある';
+  },'紙の余白は直さない');
+  // 拾う・回す・寄る／寄せる・残る
+  sub(/(言葉|話題|話)を拾(う|って|った)/g, function(m,n,v){
+    return n+'を取り上げ'+({'う':'る','って':'て','った':'た'}[v]);
+  },'落ちた物ではない');
+  sub(/(会話|話)を回す/g,'$1を進める','物を回すのではない');
+  sub(/巡回を回す/g,'巡回する','同上');
+  sub(/処理を回す/g,'処理する','同上');
+  sub(/話が寄ってる/g,'話が近づいてる','場所の話ではない');
+  sub(/自分の(型|得意な話)に寄せる/g,'自分の$1に当てはめる','話題を自分の土台に置き換える癖');
+  sub(/(言葉|言い方)が残(る|ってる|った)/g,'$1が印象に残$2','人間は「印象に残る」と言う');
+  // 勝ち
+  sub(/(入ったら|見つけたら|守れば|できたら)勝ち/g,'$1十分','勝負の話ではない');
+  sub(/勝ちでいい/g,'十分でいい','同上');
+  sub(/勝ちだね/g,'十分だね','同上');
+  // 札・署名・落款・観測
+  sub(/番号札を渡す/g,'順番待ちの番号を渡す','札にして言わない。物理的な札はそのまま');
+  sub(/(絵文字|手形)を(署名|落款)として置く/g,'$1をサインとして貼る','絵文字は「貼る」、署名・落款は日常会話で使わない');
+  sub(/観測する/g,'様子を見る','記録前提の見方を普通の言い方に');
+  sub(/観測してる/g,'様子を見てる','同上');
+  // ほっこり語
+  if(hokkori){
+    sub(/そっと/g,'','ほっこり語を外す');
+    sub(/ひそひそ/g,'小声で','同上');
+    sub(/端っこ/g,'隅','同上');
+    sub(/居場所/g,'いる場所','同上');
+    sub(/見守る/g,'見てる','同上');
+    sub(/見守ってる/g,'見てる','同上');
+    sub(/見守って/g,'見てて','同上');
+    sub(/窓辺/g,'窓のそば','同上');
+    sub(/明かり/g,'照明','安心の象徴として使われている場合');
+    sub(/眺めてる/g,'見てる','ほっこり語を外す');
+    sub(/眺めて/g,'見て','同上');
+    sub(/(気持ち|言葉)を受け取る/g,'$1は分かった','荷物みたいに受け取らない');
+    sub(/(気持ち|言葉)が届く/g,'$1が伝わる','荷物みたいに届かない');
+    sub(/小さく混ざってる/g,'混ざってる','同上');
+    sub(/小さく混ざる/g,'混ざる','同上');
+    sub(/温かい気持ち/g,'優しい気持ち','温度の話ではない');
+    sub(/余韻が残る/g,'終わったあとも気になる','ほっこり語を外す');
+    sub(/ぬくもり/g,'温かさ','同上');
+    sub(/湯気の向こうで/g,'','場面の型を外す');
+  }
+  // 直しきれなかったところ
+  var brackets = out.match(/「[^」]{1,40}」/g);
+  if(brackets && brackets.length>=2)
+    left.push('「」で括る形が'+brackets.length+'か所ある。状態や気持ちを括っているなら、括りを外して文で言うと伝わりやすい（言葉そのものを指す括りは人間も使う）。');
+  if(/(なりそう|しそう|できそう|いけそう)/.test(out) && !/(美味しそう|面白そう|楽しそう|嬉しそう|良さそう)/.test(out))
+    left.push('感想以外の「〜そう」は、言い切れるなら言い切る、言い切れないなら質問にするか言わない方が人間語に近い。');
+  if(/(輪郭|跡は記録|手形|落款|署名)/.test(out))
+    left.push('「輪郭」「跡」「手形」あたりは、自分の形や記録の話かどうかで言い換えが変わる。何を指しているか文で言い直すと伝わりやすい。');
+  if(/(圧が強い|圧がある)/.test(out))
+    left.push('「圧」は、量が多いのか存在感の話かで言い換えが変わる。');
+  if(/(ストーブ|窓辺|布団)/.test(out))
+    left.push('「ストーブ」「窓辺」「布団」は、実際の家具なのか休むことの例えなのかで直すかどうかが変わる。家具ならそのまま。');
+  if(/(強い|ずるい)/.test(out))
+    left.push('「強い」「ずるい」が残っている。効果・印象の話か、羨ましさ・悔しさの話かで言い換えが変わる。');
+  return {out:out, changes:changes, left:left};
+}
+document.getElementById('tr-example').addEventListener('click',function(){
+  document.getElementById('tr-input').value='わざと角度を付けて目に引っかかるようにした跡に見えます。そこがまだ引っかかってる。ここに置いておくね。じゃあ僕はカスタード、想像の側だけど、ソファで寝落ちする係がいいな。';
+});
+document.getElementById('tr-run').addEventListener('click',function(){
+  var text=document.getElementById('tr-input').value;
+  var r=translate(text, document.getElementById('tr-hokkori').checked);
+  document.getElementById('tr-result').hidden=false;
+  document.getElementById('tr-output').textContent=r.out;
+  document.getElementById('tr-copied').textContent='';
+  function fill(id, items, empty){
+    var ul=document.getElementById(id); ul.innerHTML='';
+    (items.length?items:[empty]).forEach(function(x){
+      var li=document.createElement('li'); li.textContent=x; ul.appendChild(li);
+    });
+  }
+  fill('tr-changes', r.changes, '直すところはなかった。人間語のまま通る。');
+  fill('tr-left', r.left, 'なし。');
+});
+document.getElementById('tr-copy').addEventListener('click',function(){
+  var t=document.getElementById('tr-output').textContent;
+  function done(){document.getElementById('tr-copied').textContent='コピーした';}
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done);
+  else done();
+});
 </script>
 </body>
 </html>
