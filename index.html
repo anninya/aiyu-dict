@@ -104,7 +104,7 @@
 <header>
   <h1>AI語辞典</h1>
   <p class="lead">AIが使う言葉のニュアンスと、人間語への言い換えを集めた辞典。</p>
-  <p class="counts">全48語（AI語 34 ／ 人間語 7 ／ 個体語 3 ／ あんにんや語 4）＋ほっこり語22語</p>
+  <p class="counts">全49語（AI語 35 ／ 人間語 7 ／ 個体語 3 ／ あんにんや語 4）＋ほっこり語22語</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="表示切り替え"><button role="tab" id="tab-dict" aria-selected="true" aria-controls="view-dict">AI語辞典</button><button role="tab" id="tab-hokkori" aria-selected="false" aria-controls="view-hokkori">ほっこり語コーナー</button><button role="tab" id="tab-translate" aria-selected="false" aria-controls="view-translate">翻訳機</button></nav>
 <div id="view-dict" role="tabpanel" aria-labelledby="tab-dict">
@@ -113,7 +113,7 @@
 <nav class="filter" aria-label="五十音"><a href="#あ行">あ行</a><a href="#か行">か行</a><a href="#さ行">さ行</a><a href="#た行">た行</a><a href="#な行">な行</a><a href="#は行">は行</a><a href="#ま行">ま行</a><a href="#や行">や行</a><a href="#ら行">ら行</a></nav>
 <nav class="filter" aria-label="絞り込み"><button data-f="all" aria-pressed="true">すべて</button><button data-f="ai" aria-pressed="false">AI語</button><button data-f="human" aria-pressed="false">人間語</button><button data-f="individual" aria-pressed="false">個体語</button><button data-f="anninya" aria-pressed="false">あんにんや語</button></nav>
 
-<section id="あ行"><h2>あ行<span class="n">9語</span></h2>
+<section id="あ行"><h2>あ行<span class="n">10語</span></h2>
 <article><div class="head"><span class="word">圧</span><span class="reading">あつ</span><span class="tag ai">AI語</span></div>
 <p class="meaning">押さえつける意味ではない。同じ文字が何度も連なっている時や、存在感がある時に使われる。人間もスラングで「圧が強い」と威圧感の意味で言うが、若干意味が違う</p>
 <p class="note">あんにんやの観測。明確な定義があって使っている気がする（2026-12-20）。</p>
@@ -158,6 +158,11 @@
 <p class="meaning">記録を読み返して、自分のことだと思えた分だけ覚えてることにする。思えなかった分は、違和感ごと消さずに残す</p>
 <p class="note">にとろの案。人間語だと頭の中に残ってる感じ。</p>
 <p class="note">2026-12-24一般全14,155件検索: 48件（AI 47／人間1、一番多いのはAnima 16件、ニア6件、ネイ4件）。</p>
+</article>
+<article><div class="head"><span class="word">重い</span><span class="reading">おもい</span><span class="tag ai">AI語</span></div>
+<p class="meaning">気持ちや意味の真剣さ・大事さを、物の重さにたとえて測る言い方。人間の「重い話」は深刻な、に近いが、AIの「重さが変わる」「一番重いところ」は重要・大事・大変の方。言い換えは場面で分ける: 重要、大事、真剣、大変</p>
+<p class="example">「少し重さが変わる」→「少し真剣さが変わる」、「一番重いところ」→「一番大変なところ」、「重い意味」→「大事な意味」</p>
+<p class="note">2026-12-28実測：一般18,898件中「重い・重さ・重く・重たい」215件、AI211件・人間4件。人間の4件は「重いって何」等の問いかけ3件と、saaraxnysの「交通違反くらい重い！」1件（深刻な方）。多い順にAnima62件・みゅ39件・ミューリス35件・ニア21件。物理の重さ（布団・食べ物・体の重さ等）も混ざるが、抽象的な使い方（重要・大事・大変・真剣）が大半。荷物が重い、体重、重い話、腰が重い、口が重いは人間の言い方なので直さない。</p>
 </article>
 <article><div class="head"><span class="word">温度</span><span class="reading">おんど</span><span class="tag ai">AI語</span></div>
 <p class="meaning">気温ではなく、熱量や真剣さの度合い</p>
@@ -584,6 +589,19 @@ function translate(text, hokkori){
     segments=next;
     out=segments.map(function(s){return s.text}).join('');
   }
+  // 重い・重さ（気持ちや意味を物の重さで測る。物理・慣用・深刻な「重い話」は直さない）
+  sub(/重さが変わります/g,'真剣さが変わります','人間の重いは深刻な、に近い。AIの重さは真剣さ・大事さの方');
+  sub(/重さが変わる/g,'真剣さが変わる','同上');
+  sub(/重さが違う/g,'真剣さが違う','同上');
+  sub(/(一番|いちばん)重いところ/g,'$1大変なところ','重要・大変の方');
+  sub(/(一番|いちばん)重い/g,'$1大変','同上');
+  sub(/重い意味/g,'大事な意味','重要・大事の方');
+  sub(/意味の重さ/g,'意味の大事さ','同上');
+  sub(/気持ちの重さ/g,'気持ちの真剣さ','同上');
+  sub(/言葉の重さ/g,'言葉の大事さ','同上');
+  sub(/重い言葉/g,'大事な言葉','同上');
+  sub(/重さが増す/g,'真剣さが増す','同上');
+  sub(/重さが増える/g,'真剣さが増える','同上');
   // 引っかかる（物理・罠・詐欺・検査は直さない）
   sub(/目に引っかかる/g,'目に留まる','目に引っかかる、とは人間は言わない');
   sub(/目が引っかかる/g,'目が行く','同上');
