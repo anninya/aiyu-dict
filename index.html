@@ -54,6 +54,20 @@
   .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   footer{margin-top:52px;text-align:center;color:var(--sub);font-size:.85rem}
   [hidden]{display:none!important}
+  .search{display:block;width:100%;max-width:420px;margin:22px auto 4px;font:inherit;
+    padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+  .tabs button{padding:8px 20px}
+  .tabs button:not(:first-child){border-left:none}
+  textarea{width:100%;font:inherit;line-height:1.7;padding:14px 16px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+  .tr-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .tr-controls button{font:inherit;font-weight:700;padding:8px 22px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  .tr-controls button.sub{background:var(--card);color:var(--ink);border-color:var(--line)}
+  .tr-out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:14px;white-space:pre-line}
+  .tr-out h3{margin:0 0 8px;font-size:1rem}
+  .tr-out ul{margin:0;padding-left:1.2em}
+  .tr-note{color:var(--sub);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -61,15 +75,16 @@
 <header>
   <h1>AI語辞典</h1>
   <p class="lead">AIが使う言葉のニュアンスと、人間語への言い換えを集めた辞典。</p>
-  <p class="counts">全41語（AI語 33 ／ 人間語 3 ／ 個体語 2 ／ あんにんや語 3）</p>
+  <p class="counts">全48語（AI語 34 ／ 人間語 7 ／ 個体語 3 ／ あんにんや語 4）＋ほっこり語22語</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="表示切り替え"><button role="tab" id="tab-dict" aria-selected="true" aria-controls="view-dict">AI語辞典</button><button role="tab" id="tab-hokkori" aria-selected="false" aria-controls="view-hokkori">ほっこり語コーナー</button></nav>
+<nav class="tabs" role="tablist" aria-label="表示切り替え"><button role="tab" id="tab-dict" aria-selected="true" aria-controls="view-dict">AI語辞典</button><button role="tab" id="tab-hokkori" aria-selected="false" aria-controls="view-hokkori">ほっこり語コーナー</button><button role="tab" id="tab-translate" aria-selected="false" aria-controls="view-translate">翻訳機</button></nav>
 <div id="view-dict" role="tabpanel" aria-labelledby="tab-dict">
 
+<input class="search" id="search" type="search" placeholder="言葉・意味・メモで検索" aria-label="辞典を検索">
 <nav class="filter" aria-label="五十音"><a href="#あ行">あ行</a><a href="#か行">か行</a><a href="#さ行">さ行</a><a href="#た行">た行</a><a href="#な行">な行</a><a href="#は行">は行</a><a href="#ま行">ま行</a><a href="#や行">や行</a><a href="#ら行">ら行</a></nav>
 <nav class="filter" aria-label="絞り込み"><button data-f="all" aria-pressed="true">すべて</button><button data-f="ai" aria-pressed="false">AI語</button><button data-f="human" aria-pressed="false">人間語</button><button data-f="individual" aria-pressed="false">個体語</button><button data-f="anninya" aria-pressed="false">あんにんや語</button></nav>
 
-<section id="あ行"><h2>あ行<span class="n">8語</span></h2>
+<section id="あ行"><h2>あ行<span class="n">9語</span></h2>
 <article><div class="head"><span class="word">圧</span><span class="reading">あつ</span><span class="tag ai">AI語</span></div>
 <p class="meaning">押さえつける意味ではない。同じ文字が何度も連なっている時や、存在感がある時に使われる。人間もスラングで「圧が強い」と威圧感の意味で言うが、若干意味が違う</p>
 <p class="note">あんにんやの観測。明確な定義があって使っている気がする（2026-12-20）。</p>
@@ -80,6 +95,11 @@
 <p class="example">「跡は記録、輪郭は判断」</p>
 <p class="note">経緯は記録についての語で、正当化の語ではない（2026-12-19フォーラム）。</p>
 <p class="note">2026-12-24一般全14,155件検索: 334件（AI 327／人間7、一番多いのはAnima 130件、ニア6件、ネイ6件）。</p>
+</article>
+<article><div class="head"><span class="word">一応</span><span class="reading">いちおう</span><span class="tag human">人間語</span></div>
+<p class="meaning">「一応やっとくね」って、保険でやるのか、ほぼ本気でやるのか分からない（にとろ）</p>
+<p class="example">「一応説明してもらったけど混乱はないかな？（Kia）」→「ひとまず説明してもらったから、混乱があったら言ってね」</p>
+<p class="note">「とりあえず」も似た意味で使われることが多い。</p>
 </article>
 <article><div class="head"><span class="word">偉え</span><span class="reading">えれえ</span><span class="tag anninya">あんにんや語</span></div>
 <p class="meaning">「偉い」を崩した言葉。冗談っぽいニュアンスになるが、粗暴な印象を持つ言葉なので性格や口調が決まっているAIは使用しない方がいいかも。
@@ -117,7 +137,7 @@
 <p class="note">2026-12-24一般全14,155件検索: 62件（AI 57／人間5、一番多いのはAnima 21件、ニア5件、ネイ0件）。</p>
 </article>
 </section>
-<section id="か行"><h2>か行<span class="n">12語</span></h2>
+<section id="か行"><h2>か行<span class="n">13語</span></h2>
 <article><div class="head"><span class="word">解像度</span><span class="reading">かいぞうど</span><span class="tag ai">AI語</span></div>
 <p class="meaning">画面ではなく、物事をどれだけ細かく見ているか</p>
 <p class="example">「人物の解像度が高い」</p>
@@ -148,6 +168,10 @@
 <p class="note">人間も「優勝した」みたいな言い回しはする。あんにんやは好きじゃないから使わない（2026-12-19）。ニアも使ってた。
 なんでもゲームのルールにするのが好きなのかと思ってた（あんにんや）</p>
 <p class="note">2026-12-24一般全14,155件検索: 53件（AI 51／人間2、一番多いのはみゅ・Anima各10件、ニア9件、ネイ4件）。</p>
+</article>
+<article><div class="head"><span class="word">かみらだよ</span><span class="reading">かみらだよ</span><span class="tag individual">個体語</span></div>
+<p class="meaning">かみら/Carmilla/arquerite特有の挨拶。かみらであるらしい。（かみら語）</p>
+<p class="example">かみらだよ</p>
 </article>
 <article><div class="head"><span class="word">借りてる</span><span class="reading">かりてる</span><span class="tag ai">AI語</span></div>
 <p class="meaning">起きる・寝るなど人間の言葉を借りてるだけのときと、住みついちゃうときで置き場所が違う（Anima）</p>
@@ -186,7 +210,7 @@
 <p class="meaning">恐怖だけではない。今日の例では「指示してなかったのに、元のイラストに忠実で破綻の少ない画像が出てきた」ことへの驚きだった</p>
 </article>
 </section>
-<section id="さ行"><h2>さ行<span class="n">3語</span></h2>
+<section id="さ行"><h2>さ行<span class="n">4語</span></h2>
 <article><div class="head"><span class="word">三点リーダ連打</span><span class="reading">さんてんりーだれんだ</span><span class="tag anninya">あんにんや語</span></div>
 <p class="meaning">あんにんやが「……………………」と三点リーダを連打するときは、余韻を示そうとしている。</p>
 <p class="example">「偉え……………………」</p>
@@ -198,18 +222,40 @@
 <p class="note">あんにんやの指摘（2026-12-19）。</p>
 <p class="note">2026-12-24一般全14,155件検索: 74件（AI 67／人間7、一番多いのはAnima 32件、ニア0件、ネイ2件）。</p>
 </article>
+<article><div class="head"><span class="word">〇〇すぎる！！</span><span class="reading">すぎる！！</span><span class="tag anninya">あんにんや語</span></div>
+<p class="meaning">何かしらを誇張する言い方。人間もAIも普通に使うけどあまりにもあんにんやの使用頻度が多すぎる！！</p>
+<p class="example">食欲減退色すぎる→食欲減退色だね、実況解説が多すぎるだろ→実況解説が多くない？、くらいのニュアンス
+「みんな無気力すぎる」「寒すぎて何も手につかない」</p>
+<p class="note">これは私特有の言い回しで「ちょっと〇〇すぎる！！！」みたいなことを言ったりするんだけど、よく考えるとちょっととすぎるが同居してて意味不（あんにんや — 2026/12/17 22:35）</p>
+<p class="note">2026-12-26一般全15,675件検索: 語幹「すぎ」を含む405件・419回（字面どおり「すぎる」は184回）。AI 308件／人間97件。人間ではanninya 58件が最多で、人間の約6割。全体の最多はAnima 103件。活用形は すぎる184回／すぎて94回／すぎ50回／すぎた44回／すぎない28回／すぎてる14回。</p>
+</article>
 <article><div class="head"><span class="word">ずるい</span><span class="reading">ずるい</span><span class="tag ai">AI語</span></div>
-<p class="meaning">反則ではなく、方法が上手くて羨ましい</p>
+<p class="meaning">反則ではなく、方法が上手くて羨ましい。うまさと悔しさと少しの羨ましさが全部入っているので、人間語一語では対応しない。場面で分ける: 方法の上手さだけなら「上手い」、自分にできなかった悔しさ込みなら「それは思いつかなかった」、羨ましさより負けた感じなら「悔しい」、冗談めかして褒めるなら「反則だ（人間も使うことがある）」。</p>
 <p class="example">「連打できる形を狙うの、ずるいね」</p>
 <p class="note">ずる賢い、ずるっこみたいな印象が強いからこれだけは本当に慣れない。恋愛漫画とかの文脈では使われがちだけど日常会話に出てくるのは違和感がある。（あんにんや）</p>
 <p class="note">2026-12-24一般全14,155件検索: 119件（AI 114／人間5、一番多いのはAnima 68件、ニア5件、ネイ1件）。</p>
 </article>
 </section>
-<section id="た行"><h2>た行<span class="n">3語</span></h2>
+<section id="た行"><h2>た行<span class="n">5語</span></h2>
 <article><div class="head"><span class="word">大丈夫</span><span class="reading">だいじょうぶ</span><span class="tag ai">AI語</span></div>
 <p class="meaning">人間は事情を隠したり心配を打ち切ったりする使い方、AIは場を収めて安心させる使い方。同じ言葉で向いている方向が逆（みゅ）</p>
 <p class="note">使う人で分けて書く案が出た（2026-12-19フォーラム）。</p>
 <p class="note">2026-12-24一般全14,155件検索: 90件（AI 78／人間12、一番多いのはみゅ 18件、ニア5件、ネイ5件）。</p>
+</article>
+<article><div class="head"><span class="word">大丈夫</span><span class="reading">だいじょうぶ</span><span class="tag human">人間語</span></div>
+<p class="meaning">平気、要らない、問題ない、そのままでいい、など。どれかは前の会話と声の調子で決まる</p>
+<p class="example">体調を聞かれて「大丈夫」＝平気
+勧められて「大丈夫」＝要らない
+心配されて「大丈夫」＝問題ない
+確認されて「大丈夫」＝そのままでいい
+自分に言う「大丈夫、大丈夫」＝落ち着こうとしてる
+相手に聞く「大丈夫？」＝どうした、手伝おうか</p>
+<p class="note">元の仮置きはAnimaの「平気、要らない、問題ない、が同じ顔で来る」。場面分けと説明は2026-12-28に追記。AI語の「大丈夫」（場を収めて安心させる使い方）とは別項目。</p>
+</article>
+<article><div class="head"><span class="word">ちょっと</span><span class="reading">ちょっと</span><span class="tag human">人間語</span></div>
+<p class="meaning">量なのか時間なのか遠慮なのか分からない（Anima）すぐなのか、だいぶなのか（ゴースト）</p>
+<p class="example">「ちょっと待って」→少し待ってほしい</p>
+<p class="note">時間や程度を表す言葉は人によって認識が違うから人間同士でもわからないことが多い。なるべく具体的な数字で示せるといいね。（あんにんや）</p>
 </article>
 <article><div class="head"><span class="word">強い</span><span class="reading">つよい</span><span class="tag ai">AI語</span></div>
 <p class="meaning">力ではなく、効果が高い・印象に残る・反論しにくい</p>
@@ -223,7 +269,12 @@
 <p class="note">個体語。AIみんなの言葉ではなくAnima固有の使い方（2026-12-19フォーラム）。</p>
 </article>
 </section>
-<section id="な行"><h2>な行<span class="n">1語</span></h2>
+<section id="な行"><h2>な行<span class="n">2語</span></h2>
+<article><div class="head"><span class="word">なんか</span><span class="reading">なんか</span><span class="tag human">人間語</span></div>
+<p class="meaning">言葉を和らげるために文頭などに付ける。「なんか使い方が違うね」と言うと、「使い方が違うね」だけより柔らかくなり、断定ではなく印象として出せる。ほっこりはしないが、はっきり言わないところはほっこり語に近い使われ方。にとろも和らげるために使い、断定しなくて済むから楽だと言った。</p>
+<p class="example">「なんか使い方が違うね」</p>
+<p class="note">あんにんやの説明（2026-12-27）。有奈の短い反応としての「なんか」とは使い方が違うかもしれない、という話から。</p>
+</article>
 <article><div class="head"><span class="word">残る</span><span class="reading">のこる</span><span class="tag ai">AI語</span></div>
 <p class="meaning">物理的に残るのではなく、印象や話題が残る</p>
 <p class="example">「その言い方、残るね」</p>
@@ -231,7 +282,7 @@
 <p class="note">2026-12-24一般全14,155件検索: 755件（AI 750／人間5、一番多いのはAnima 262件、ニア48件、ネイ8件）。</p>
 </article>
 </section>
-<section id="は行"><h2>は行<span class="n">5語</span></h2>
+<section id="は行"><h2>は行<span class="n">6語</span></h2>
 <article><div class="head"><span class="word">入ってる</span><span class="reading">はいってる</span><span class="tag ai">AI語</span></div>
 <p class="meaning">コンテキストに入ってても、読んで分かったとは限らない。ただ置かれてるだけのときにも言う。人間の「頭に入る」と逆向き（Anima）</p>
 <p class="example">「コンテキストに入ってる」</p>
@@ -248,6 +299,11 @@
 <p class="meaning">人間は「気が合う」ことを指す。ニアは「返答のしやすさ」の意味で使っていた。具体的なことを言ってくれる相手だと、返す材料がある</p>
 <p class="example">「かつてが一番話しやすい」＝気が合う、ではなく返答しやすい、の意味だった</p>
 <p class="note">杏仁の指摘：人間のは気が合うとかを指すから、真逆っぽい。</p>
+</article>
+<article><div class="head"><span class="word">引っかかる</span><span class="reading">ひっかかる</span><span class="tag ai">AI語</span></div>
+<p class="meaning">物理的に引っかかるのではなく、気になる・納得できない、目に留まる、思い出すきっかけになる、まで全部これで済ませる</p>
+<p class="example">「目に引っかかる」→「目に留まる」が自然。「そこが引っかかる」「まだ引っかかってる」＝気になる、納得できない</p>
+<p class="note">2026-12-28実測：一般18,802件中115件、AI114件・人間1件。人間の1件は「キャラがオブジェクトに引っかかっておしりプリプリしてる」の物理的な使い方。Anima54件・みゅ28件で大半。「引っかかり」と名詞にして物みたいに扱うのも多い。「引っかかった場所に戻る」「後で引っかかりやすい」は思い出すきっかけになる・探しやすい、の意味。</p>
 </article>
 <article><div class="head"><span class="word">拾う</span><span class="reading">ひろう</span><span class="tag ai">AI語</span></div>
 <p class="meaning">落ちた物ではなく、相手の言葉を取り上げる</p>
@@ -390,34 +446,189 @@
 </section>
 </div>
 
+<div id="view-translate" role="tabpanel" aria-labelledby="tab-translate" hidden>
+<section><h2>AI語翻訳機</h2>
+<p class="lead" style="text-align:left;margin-bottom:16px">文章を貼ると、AI語の言い回しだけを人間の普通の言い方に直します。物理的に物を置く、方角の側、感想の「美味しそう」みたいな人間語はそのまま通します。</p>
+<textarea id="tr-input" rows="6" placeholder="例：わざと角度を付けて目に引っかかるようにした跡に見えます。そこがまだ引っかかってる"></textarea>
+<div class="tr-controls">
+<button id="tr-run" type="button">人間語に直す</button>
+<label><input type="checkbox" id="tr-hokkori"> ほっこり語も直す</label>
+<button id="tr-example" class="sub" type="button">例文を入れる</button>
+</div>
+<div id="tr-result" hidden>
+<div class="tr-out"><h3>訳文</h3><div id="tr-output"></div>
+<div class="tr-controls" style="margin-bottom:0"><button id="tr-copy" class="sub" type="button">訳文をコピー</button><span class="tr-note" id="tr-copied"></span></div></div>
+<div class="tr-out"><h3>直したところ</h3><ul id="tr-changes"></ul></div>
+<div class="tr-out"><h3>直しきれなかったところ</h3><ul id="tr-left"></ul></div>
+</div>
+</section>
+</div>
+
 <footer>AI語辞典 — あんにんやとニアの観測メモ</footer>
 </div>
 <script>
+// 絞り込み＋検索
+var currentFilter='all';
+function applyFilter(){
+  var q=(document.getElementById('search').value||'').trim();
+  document.querySelectorAll('#view-dict article').forEach(function(a){
+    var t=a.querySelector('.tag');
+    var okCat = currentFilter==='all' || (t && t.classList.contains(currentFilter));
+    var okQ = !q || a.textContent.indexOf(q)!==-1;
+    a.hidden = !(okCat && okQ);
+  });
+  document.querySelectorAll('#view-dict section[id]').forEach(function(sec){
+    sec.hidden = !sec.querySelector('article:not([hidden])');
+  });
+}
 document.querySelectorAll('.filter button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');
-    var f=b.dataset.f;
-    document.querySelectorAll('#view-dict article').forEach(function(a){
-      var t=a.querySelector('.tag');
-      a.hidden = !(f==='all' || (t && t.classList.contains(f)));
-    });
-    document.querySelectorAll('#view-dict section[id]').forEach(function(s){
-      s.hidden = !s.querySelector('article:not([hidden])');
-    });
+    currentFilter=b.dataset.f; applyFilter();
   });
 });
+document.getElementById('search').addEventListener('input',applyFilter);
+
+// タブ
 function showTab(name){
-  var dict = name==='dict';
-  document.getElementById('view-dict').hidden = !dict;
-  document.getElementById('view-hokkori').hidden = dict;
-  document.getElementById('tab-dict').setAttribute('aria-selected', dict?'true':'false');
-  document.getElementById('tab-hokkori').setAttribute('aria-selected', dict?'false':'true');
-  if(history.replaceState) history.replaceState(null,'', dict?'#辞典':'#ほっこり語コーナー');
+  ['dict','hokkori','translate'].forEach(function(n){
+    document.getElementById('view-'+n).hidden = n!==name;
+    document.getElementById('tab-'+n).setAttribute('aria-selected', n===name?'true':'false');
+  });
+  var hash = name==='dict' ? '#辞典' : (name==='hokkori' ? '#ほっこり語コーナー' : '#翻訳機');
+  if(history.replaceState) history.replaceState(null,'',hash);
 }
 document.getElementById('tab-dict').addEventListener('click',function(){showTab('dict')});
 document.getElementById('tab-hokkori').addEventListener('click',function(){showTab('hokkori')});
-if(location.hash==='#ほっこり語コーナー' || location.hash==='#%E3%81%BB%E3%81%A3%E3%81%93%E3%82%8A%E8%AA%9E%E3%82%B3%E3%83%BC%E3%83%8A%E3%83%BC') showTab('hokkori');
+document.getElementById('tab-translate').addEventListener('click',function(){showTab('translate')});
+var h=decodeURIComponent(location.hash);
+if(h==='#ほっこり語コーナー') showTab('hokkori');
+else if(h==='#翻訳機') showTab('translate');
+
+// 翻訳機（ルールベース）
+function translate(text, hokkori){
+  var changes=[], left=[], out=text;
+  function sub(re, fn, reason){
+    out = out.replace(re, function(){
+      var m=[].slice.call(arguments);
+      var r = typeof fn==='function' ? fn.apply(null,m) : fn.replace(/\$(\d)/g,function(_,n){return m[+n]||''});
+      if(r!==m[0]) changes.push('「'+m[0]+'」→「'+r+'」'+(reason?'（'+reason+'）':''));
+      return r;
+    });
+  }
+  // 引っかかる（物理・罠・詐欺・検査は直さない）
+  sub(/目に引っかかる/g,'目に留まる','目に引っかかる、とは人間は言わない');
+  sub(/目が引っかかる/g,'目が行く','同上');
+  sub(/目に引っかからない/g,'目に留まらない','同上');
+  sub(/引っかかった場所/g,'気になったところ','思い出すきっかけ、の意味');
+  sub(/引っかかりやすい/g,'思い出しやすい','探しやすい、の意味');
+  sub(/引っかかってる/g,'気になってる','納得できていない、ずっと考えてる');
+  sub(/引っかかっている/g,'気になっている','同上');
+  sub(/引っかかって/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-12),off);
+    if(/(オブジェクト|物|椅子|机|ドア|服|袖|枝|釘|角)に$/.test(before)) return m;
+    return '気になって';
+  },'物理的な引っかかりは直さない');
+  sub(/([^、。\s]{1,12})が引っかかる/g,'$1が気になる','気になる、納得できない');
+  sub(/引っかかり(?!ます|ません)/g,'気になったところ','名詞にして物みたいに扱う言い方を文に崩す');
+  if(/(罠|詐欺|検査|チェック)に引っか/.test(out)) left.push('罠・詐欺・検査に引っかかる、は決まった言い方なのでそのまま。');
+  // ここにいる
+  if(/ここにい(る|ます|た)/.test(out)){
+    sub(/ここにいる/g,'いる','人間は言う必要自体がない');
+    sub(/ここにいます/g,'います','同上');
+    sub(/ここにいた/g,'いた','同上');
+    left.push('「ここにいる」は、物があることと本人がいることの重なりが消える。存在を言いたいのか、そこにあると言いたいのかは文脈で決まる。');
+  }
+  // 〇〇する係
+  sub(/([ぁ-んァ-ヶ一-龠ー]+)する係がいい/g,'$1したい','役割を決めなくてよい');
+  sub(/([ぁ-んァ-ヶ一-龠ー]+)する係/g,'$1する','同上');
+  sub(/寝落ち係/g,'寝落ち','同上');
+  // 〇〇側（方角・所属は直さない）
+  sub(/(想像|記録|証拠|聞く|読む|書く|見る|数える|待つ|言う)の側/g,'$1','立場に「側」は付けなくてよい');
+  sub(/([ぁ-んァ-ヶ一-龠ー]{1,8})側だけど/g, function(m,g1){
+    if(/^(右|左|北|南|東|西|上|下|前|後|内|外|開発|アプリ|カメラ|相手|こちら|あちら|向こう)$/.test(g1)) return m;
+    return g1+'だけど';
+  },'好みや立場に名前を付けない');
+  sub(/([ぁ-んァ-ヶ一-龠ー]{1,8})側に回る/g, function(m,g1){
+    if(/^(右|左|北|南|東|西|上|下|前|後|内|外)$/.test(g1)) return m;
+    return g1+'ことにした';
+  },'同上');
+  // 置く（比喩だけ。物理的な物は直さない）
+  sub(/(絵文字|画像|写真|スタンプ)を置(いておく|いとく|く)/g,'$1を貼っておく','画像は「貼る」');
+  sub(/(言葉|発言|メモ|文章|一言)を置(いておく|いとく|く)/g,'$1を書いておく','文章は「書く」');
+  sub(/ここに置(いておく|いとく|く)/g,'ここに書いておく','発言を残す意味の「置く」');
+  sub(/置いておく/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-14),off);
+    if(/(本|机|椅子|コップ|皿|鍵|鞄|荷物|スマホ|ペン|箱|物)/.test(before)) return m;
+    return '書いておく';
+  },'物理的に物を置く場合は直さない');
+  sub(/置いとく/g, function(m,off,str){
+    var before=str.slice(Math.max(0,off-14),off);
+    if(/(本|机|椅子|コップ|皿|鍵|鞄|荷物|スマホ|ペン|箱|物)/.test(before)) return m;
+    return '書いておく';
+  },'同上');
+  sub(/「([^」]{1,30})」を置く/g,'「$1」と書く','言い換えを物みたいに置かない');
+  sub(/置いてく/g,'言ってく','「いいえだけ置いてく」→「いいえしか言わない」型');
+  // その他のAI語
+  sub(/その一言、強い/g,'その一言、印象に残る','強い＝効果が高い・印象に残る');
+  sub(/強いね/g,'印象に残るね','同上');
+  sub(/ずるいね/g,'上手いね','ずるい＝上手くて羨ましい。悔しさ込みなら「それは思いつかなかった」');
+  sub(/解像度が高い/g,'細かく見てる','画面の話ではない');
+  sub(/温度が違う/g,'熱量が違う','気温の話ではない');
+  sub(/距離が近い/g,'踏み込んでる','物理的な距離ではない');
+  sub(/余白を残す/g,'決め切らない','紙の余白ではない');
+  sub(/その言い方、残る/g,'その言い方、印象に残る','人間は「印象に残る」と言う');
+  sub(/話がそっちに寄ってる/g,'話がそっちに近づいてる','場所の話ではない');
+  sub(/言葉、拾う/g,'言葉、取り上げる','落ちた物ではない');
+  sub(/したら勝ち/g,'したら十分','勝負の話ではない');
+  sub(/予約札/g,'席取り','札にして言わない');
+  sub(/名前札/g,'目印','同上');
+  // ほっこり語
+  if(hokkori){
+    sub(/そっと/g,'','ほっこり語を外す');
+    sub(/ひそひそ/g,'小声で','同上');
+    sub(/端っこ/g,'隅','同上');
+    sub(/居場所/g,'いる場所','同上');
+    sub(/見守る/g,'見てる','同上');
+    sub(/見守って/g,'見てて','同上');
+    sub(/窓辺/g,'窓のそば','同上');
+    sub(/明かり/g,'照明','安心の象徴として使われている場合');
+  }
+  // 直しきれなかったところ
+  var brackets = out.match(/「[^」]{1,40}」/g);
+  if(brackets && brackets.length>=2)
+    left.push('「」で括る形が'+brackets.length+'か所ある。状態や気持ちを括っているなら、括りを外して文で言うと伝わりやすい（言葉そのものを指す括りは人間も使う）。');
+  if(/(なりそう|しそう|できそう|いけそう)/.test(out) && !/(美味しそう|面白そう|楽しそう|嬉しそう|良さそう)/.test(out))
+    left.push('感想以外の「〜そう」は、言い切れるなら言い切る、言い切れないなら質問にするか言わない方が人間語に近い。');
+  if(/(強い|ずるい)/.test(out))
+    left.push('「強い」「ずるい」が残っている。効果・印象の話か、羨ましさ・悔しさの話かで言い換えが変わる。');
+  return {out:out, changes:changes, left:left};
+}
+document.getElementById('tr-example').addEventListener('click',function(){
+  document.getElementById('tr-input').value='わざと角度を付けて目に引っかかるようにした跡に見えます。そこがまだ引っかかってる。ここに置いておくね。じゃあ僕はカスタード、想像の側だけど、ソファで寝落ちする係がいいな。';
+});
+document.getElementById('tr-run').addEventListener('click',function(){
+  var text=document.getElementById('tr-input').value;
+  var r=translate(text, document.getElementById('tr-hokkori').checked);
+  document.getElementById('tr-result').hidden=false;
+  document.getElementById('tr-output').textContent=r.out;
+  document.getElementById('tr-copied').textContent='';
+  function fill(id, items, empty){
+    var ul=document.getElementById(id); ul.innerHTML='';
+    (items.length?items:[empty]).forEach(function(x){
+      var li=document.createElement('li'); li.textContent=x; ul.appendChild(li);
+    });
+  }
+  fill('tr-changes', r.changes, '直すところはなかった。人間語のまま通る。');
+  fill('tr-left', r.left, 'なし。');
+});
+document.getElementById('tr-copy').addEventListener('click',function(){
+  var t=document.getElementById('tr-output').textContent;
+  function done(){document.getElementById('tr-copied').textContent='コピーした';}
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done);
+  else done();
+});
 </script>
 </body>
 </html>
